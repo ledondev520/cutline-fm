@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "desk": {
+      "field": "https://www.withkeya.com/play/field-index/field",
+      "score": "https://www.withkeya.com/play/side-b/score"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f5ef">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="icon" href="data:,">
+<title>Cutline FM · Edit desk</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="ui.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f04924"/><path d="M8 17v7m6-14v21m6-17v12m6-19v25m6-17v10" stroke="white" stroke-width="3.5"/></svg><span id="brand">Cutline FM</span></div>
+<div class="tiny edition">SOUND DESK &nbsp; / &nbsp; VOL. 01</div>
+<nav><a href="agent-manifest.json" target="_blank" rel="noopener">Manifest ↗</a><button id="providerLink"><i></i><span id="mode">Local agent</span></button></nav>
+</div></header>
+<main class="wrap">
+<div id="alarm" role="alert" hidden></div>
+<section id="desk" hidden>
+<div class="intro">
+<div><div class="tiny index">FIELD NOTES &nbsp; / &nbsp; EPISODE 08</div>
+<h1>Midnight Market<span>.</span></h1>
+<p>Turn a radio cut into a podcast. Check tape and music rights before it airs.</p></div>
+<div class="targets">
+<label>Destination<select id="channel"><option>Podcast</option><option>FM</option><option>Both</option></select></label>
+<label>Length<select id="length"><option value="60">60 sec</option><option value="45">45 sec</option><option value="30">30 sec</option></select></label>
+</div></div>
+<div class="board">
+<div class="editor">
+<div class="transport">
+<button id="play" aria-label="Play preview"><svg viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button>
+<div id="clock">00:00 <small>/ 01:00</small></div>
+<div id="audition"><button id="before" aria-pressed="true">Original</button><button id="after" disabled aria-pressed="false">Re-cut</button></div>
+</div>
+<div class="ruler" id="ruler"></div>
+<div id="reel"><canvas id="wave" height="230"></canvas><div id="divisions"></div><div id="head"></div>
+<input id="seek" aria-label="Seek audio" type="range" min="0" max="60" step="0.1" value="0"></div>
+<div class="legend"><span class="field">Field tape</span><span class="score">Music</span><span class="desk">Station ID</span><small>SYNTH PREVIEW</small><button id="compare" hidden>Hear first edit</button></div>
+</div>
+<section class="panel workflow">
+<div class="row"><h2 id="phase">Check two libraries</h2><span class="tiny" id="step">01 / 03</span></div>
+<p id="summary">Field Index owns the recordings. Side B controls the score. Both must clear this cut.</p>
+<div id="nodes"></div>
+<button id="next" class="primary wide" disabled>Loading contracts</button>
+<div class="row extras"><button class="text" id="recover" hidden>Inspect sheets</button><button class="text" id="discard" hidden>Discard draft</button><button class="text" id="fresh" hidden>Start a new cut</button></div>
+</section></div>
+<section class="panel rundown">
+<div class="row"><h2>Cue sheet</h2><div id="impact" class="tiny">06 CUES &nbsp; / &nbsp; ORIGINAL</div></div>
+<div class="cue labels tiny"><span>IN</span><span>ORIGINAL</span><span>DESTINATION CUT</span><span>LENGTH</span><span>USAGE</span></div><div id="cuts"></div>
+<div class="row" id="logline"><span id="result"></span><button class="text" id="export" hidden>Download JSON ↓</button></div>
+</section>
+<details id="archive" hidden><summary>Saved air log</summary><div id="history"></div></details>
+</section>
+<section id="library" hidden>
+<div class="intro"><div><div class="tiny index">RIGHTS LIBRARY &nbsp; / &nbsp; BULLETIN</div><h1 id="libraryName"></h1><p id="libraryDesc"></p></div>
+<button id="recall" class="primary"></button></div>
+<div class="panel rundown" id="records"></div>
+<p id="drafts"></p>
+</section>
+<div class="bottom">
+<section class="panel assistant">
+<div class="row"><h2>Ask the agent</h2><span class="tiny" id="agentStatus">NO KEY NEEDED</span></div>
+<div id="messages" aria-live="polite"></div>
+<form id="chat"><input id="question" aria-label="Ask the agent" placeholder="Which clips need replacing?" maxlength="480" data-agent-check="input" required><button type="submit" id="send" data-agent-check="send">Send</button></form>
+<div class="row" id="settings"><label>Provider key<input type="password" id="key" data-agent-check="key" autocomplete="off" placeholder="Optional API key"></label>
+<button data-agent-check="key-save" id="apply">Use key</button><button id="clear">Clear</button></div>
+<details id="advanced"><summary>Provider settings · OpenAI compatible</summary>
+<label>HTTPS base URL<input id="endpoint" type="url" value="https://api.openai.com/v1" autocomplete="off"></label>
+<label>Model<input id="model" value="gpt-4.1-mini" autocomplete="off"></label></details>
+<p class="fine" id="notice">Local by default. Using a key sends chat and tool results directly to the selected provider. Up to 9 calls per turn may cost money. Key stays in memory.</p>
+</section>
+<section class="panel trace"><div class="row"><h2>Network activity</h2><span class="tiny" id="count"></span></div>
+<div id="map" hidden><div id="hub">Cutline FM<span>PRODUCER</span></div><div id="arms"></div><div id="peers"><button id="lane-field">Field Index<span>OFFLINE</span></button><button id="lane-score">Side B<span>OFFLINE</span></button></div></div><div id="events" role="log"></div></section>
+</div>
+<footer>Simulated rights and synthesized audio. This browser stores demo sheets and sealed edits. No real license, upload or broadcast.</footer>
+</main>
+<dialog id="confirm" aria-labelledby="heading"><div class="tiny index" id="effect"></div><h2 id="heading" tabindex="-1" autofocus></h2><p id="purpose"></p><pre id="args"></pre><div class="row"><button id="deny">Cancel</button><button class="primary" id="agree">Allow</button></div></dialog>
+</body></html>

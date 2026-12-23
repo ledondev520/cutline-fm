@@ -1,0 +1,28 @@
+{
+  "deployment": "planned, no live service required",
+  "sites": [
+    {"root":"release/desk","base":"https://withkeya.com/play/cutline-fm/"},
+    {"root":"release/field","base":"https://www.withkeya.com/play/field-index/"},
+    {"root":"release/score","base":"https://www.withkeya.com/play/side-b/"}
+  ],
+  "commonHeaders": {
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff"
+  },
+  "jsonHeaders": {
+    "Content-Type": "application/json; charset=utf-8",
+    "Access-Control-Allow-Origin": "*"
+  },
+  "moduleHeaders": {
+    "Content-Type": "text/javascript; charset=utf-8"
+  },
+  "peerFramePaths": ["bridge/action-bridge.html","cues.html"],
+  "peerFrameHeaders": {
+    "Content-Security-Policy": "default-src 'self'; frame-ancestors https://withkeya.com; object-src 'none'; base-uri 'none'"
+  },
+  "notes": [
+    "Map .js and .mjs to the same module MIME type. Preserve the www origin and both base paths.",
+    "Peer frames must allow embedding by the desk. Do not send a conflicting X-Frame-Options header.",
+    "Keep the public JSON resources credential-free. No SPA fallback for missing JSON files."
+  ]
+}

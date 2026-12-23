@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "score"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

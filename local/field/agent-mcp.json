@@ -1,0 +1,7 @@
+{
+  "protocol": "cutline-agent-mcp/v1",
+  "network": "field",
+  "front_man": "archivist",
+  "available": false,
+  "reason": "Static site with registered browser actions."
+}

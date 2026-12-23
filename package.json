@@ -1,0 +1,9 @@
+{
+  "name": "cutline-fm",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs && node build.mjs --public",
+    "start": "node serve.mjs"
+  }
+}

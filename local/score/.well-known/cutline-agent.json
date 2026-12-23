@@ -1,0 +1,7 @@
+{
+  "protocol": "cutline-agent-mcp/v1",
+  "network": "score",
+  "front_man": "composer",
+  "available": false,
+  "reason": "Static site with registered browser actions."
+}

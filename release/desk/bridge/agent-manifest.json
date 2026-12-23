@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "desk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

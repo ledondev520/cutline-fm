@@ -1,0 +1,121 @@
+{
+  "brand": "Cutline FM",
+  "networks": [
+    {
+      "name": "desk",
+      "front_man": "producer",
+      "description": "Re-cut a radio feature for a new audience, reconcile two rights libraries and lock a timed cue sheet.",
+      "hocon": "./desk.network.json",
+      "sample_queries": [
+        "What is in this cut?",
+        "Check both rights desks",
+        "Prepare cue sheets",
+        "Seal this edit"
+      ]
+    }
+  ],
+  "runtime": "./ui.mjs",
+  "links": "links.json",
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "byok_router": "https://api.openai.com/v1",
+    "mock": false,
+    "publisher_funded": false
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8722",
+    "http://127.0.0.1:8723"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "consent": "per-contact"
+  },
+  "agent_mcp": {
+    "protocol": "cutline-agent-mcp/v1",
+    "network": "desk",
+    "front_man": "producer",
+    "available": false,
+    "reason": "Static site with registered browser actions."
+  },
+  "deployment": {
+    "mode": "static",
+    "direct_byok": true,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "protocol": "cutline-link/v1",
+    "exports": [
+      {
+        "network": "desk",
+        "front_man": "producer",
+        "aliases": [
+          "desk",
+          "producer"
+        ],
+        "url": "desk"
+      }
+    ],
+    "imports": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "rundown",
+      "prepare",
+      "seal"
+    ],
+    "effects": {
+      "read": [
+        "rundown"
+      ],
+      "write": [
+        "prepare"
+      ],
+      "irreversible": [
+        "seal"
+      ]
+    }
+  },
+  "x-site-actions": [
+    {
+      "name": "rundown",
+      "effect": "read",
+      "description": "Read the local rundown, target and approval state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "prepare",
+      "effect": "write",
+      "description": "Save proposed cue sheets on both partner sites after human review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "seal",
+      "effect": "irreversible",
+      "description": "Lock one prepared edit into this browser’s air log after explicit approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "x-partners": {
+    "field": "http://127.0.0.1:8722/field",
+    "score": "http://127.0.0.1:8723/score"
+  }
+}

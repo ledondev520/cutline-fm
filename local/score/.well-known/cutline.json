@@ -1,0 +1,15 @@
+{
+  "protocol": "cutline-link/v1",
+  "exports": [
+    {
+      "network": "score",
+      "front_man": "composer",
+      "aliases": [
+        "score",
+        "composer"
+      ],
+      "url": "score"
+    }
+  ],
+  "imports": []
+}

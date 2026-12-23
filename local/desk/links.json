@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "desk": {
+      "field": "http://127.0.0.1:8722/field",
+      "score": "http://127.0.0.1:8723/score"
+    }
+  }
+}

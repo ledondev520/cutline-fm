@@ -1,0 +1,118 @@
+{
+  "brand": "Field Index",
+  "networks": [
+    {
+      "name": "field",
+      "front_man": "archivist",
+      "description": "Check the recording permissions for synthetic city sounds.",
+      "hocon": "./field.network.json",
+      "sample_queries": [
+        "Show the catalog",
+        "Which clips are FM only?",
+        "Issue a recall"
+      ]
+    }
+  ],
+  "runtime": "./ui.mjs",
+  "links": "links.json",
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "byok_router": "https://api.openai.com/v1",
+    "mock": false,
+    "publisher_funded": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "consent": "per-contact"
+  },
+  "agent_mcp": {
+    "protocol": "cutline-agent-mcp/v1",
+    "network": "field",
+    "front_man": "archivist",
+    "available": false,
+    "reason": "Static site with registered browser actions."
+  },
+  "deployment": {
+    "mode": "static",
+    "direct_byok": true,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "protocol": "cutline-link/v1",
+    "exports": [
+      {
+        "network": "field",
+        "front_man": "archivist",
+        "aliases": [
+          "field",
+          "archivist"
+        ],
+        "url": "field"
+      }
+    ],
+    "imports": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "catalog",
+      "edition"
+    ],
+    "effects": {
+      "read": [
+        "catalog"
+      ],
+      "write": [
+        "edition"
+      ]
+    }
+  },
+  "x-site-actions": [
+    {
+      "name": "catalog",
+      "effect": "read",
+      "description": "Read public clip durations, allowed uses and attribution.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "edition",
+      "effect": "write",
+      "description": "Switch the active fictional license bulletin on this site.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "edition": {
+            "type": "string",
+            "enum": [
+              "Standard",
+              "Recall"
+            ]
+          }
+        },
+        "required": [
+          "edition"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "x-partners": {},
+  "x-cue-extension": {
+    "transport": "./cues.html",
+    "caller": "http://127.0.0.1:8721",
+    "actions": {
+      "inspect": "read",
+      "save": "write",
+      "release": "write"
+    }
+  }
+}

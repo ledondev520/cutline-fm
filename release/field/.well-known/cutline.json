@@ -1,0 +1,15 @@
+{
+  "protocol": "cutline-link/v1",
+  "exports": [
+    {
+      "network": "field",
+      "front_man": "archivist",
+      "aliases": [
+        "field",
+        "archivist"
+      ],
+      "url": "field"
+    }
+  ],
+  "imports": []
+}

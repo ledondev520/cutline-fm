@@ -1,0 +1,15 @@
+{
+  "protocol": "cutline-link/v1",
+  "exports": [
+    {
+      "network": "desk",
+      "front_man": "producer",
+      "aliases": [
+        "desk",
+        "producer"
+      ],
+      "url": "desk"
+    }
+  ],
+  "imports": []
+}
